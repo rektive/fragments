@@ -11,5 +11,8 @@
     "url": "git+https://github.com/rektive/fragments.git"
   },
   "author": "Nikita Zhuravlov",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "prettier": "3.9.6"
+  }
 }
