@@ -3,11 +3,12 @@
   "configurations": [
     {
       "name": "Debug via npm run debug",
+      "type": "node",
       "request": "launch",
-      "runtimeArgs": ["run", "debug"],
-      "runtimeExecutable": "npm",
+      "program": "${workspaceFolder}/src/server.js",
+      "args": ["--env-file=.env.debug"],
       "skipFiles": ["<node_internals>/**"],
-      "type": "node"
+      "console": "integratedTerminal"
     }
   ]
 }
