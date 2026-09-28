@@ -7,7 +7,8 @@
 # Start
 1. Clone the repo (git clone **link**)
 2. npm install - install dependecies
-- npm run lint - runs eslint
+- npm run dev
+- npm start(for frontend)
 ---
 # Testing API
 1. curl.exe localhost:8080
