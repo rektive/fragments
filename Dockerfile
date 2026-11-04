@@ -16,7 +16,6 @@ LABEL description="Fragments node.js microservice"
 ENV PORT=8080
 ENV NPM_CONFIG_LOGLEVEL=warn
 ENV NPM_CONFIG_COLOR=false
-ENV NODE_ENV=production
 
 WORKDIR /app
 
