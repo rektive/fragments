@@ -1,6 +1,7 @@
 const express = require('express');
 const contentType = require('content-type');
 const { Fragment } = require('../../model/fragment');
+const { createSuccessResponse, createErrorResponse } = require('../../response');
 
 const router = express.Router();
 
@@ -20,6 +21,14 @@ const rawBody = () =>
 
 router.post('/fragments', rawBody(), require('./post'));
 router.get('/fragments', require('./get'));
+router.get('/fragments/:id/metadata', async (req, res) => {
+  try {
+    const fragment = await Fragment.byId(req.user, req.params.id);
+    res.status(200).json(createSuccessResponse({ fragment }));
+  } catch (err) {
+    res.status(404).json(createErrorResponse(404, err.message));
+  }
+});
 router.get('/fragments/:id', require('./get-by-id'));
 
 module.exports = router;
