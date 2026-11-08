@@ -24,7 +24,7 @@ COPY package*.json ./
 COPY ./src ./src
 COPY ./tests/.htpasswd ./tests/.htpasswd
 
-USER node
+USER 1000:1000
 
 EXPOSE 8080
 
