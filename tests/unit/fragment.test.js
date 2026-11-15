@@ -1,22 +1,13 @@
 const { Fragment } = require('../../src/model/fragment');
 
-// Wait for a certain number of ms (default 50). Feel free to change this value
-// if it isn't long enough for your test runs. Returns a Promise.
 const wait = async (ms = 50) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const validTypes = [
-  `text/plain`,
-  /*
-   Currently, only text/plain is supported. Others will be added later.
-
-  `text/markdown`,
-  `text/html`,
-  `application/json`,
-  `image/png`,
-  `image/jpeg`,
-  `image/webp`,
-  `image/gif`,
-  */
+  'text/plain',
+  'text/markdown',
+  'text/html',
+  'text/csv',
+  'application/json',
 ];
 
 describe('Fragment class', () => {
@@ -118,9 +109,13 @@ describe('Fragment class', () => {
   });
 
   describe('isSupportedType()', () => {
-    test('common text types are supported, with and without charset', () => {
+    test('common text and json types are supported, with and without charset', () => {
       expect(Fragment.isSupportedType('text/plain')).toBe(true);
       expect(Fragment.isSupportedType('text/plain; charset=utf-8')).toBe(true);
+      expect(Fragment.isSupportedType('text/markdown')).toBe(true);
+      expect(Fragment.isSupportedType('text/html')).toBe(true);
+      expect(Fragment.isSupportedType('text/csv')).toBe(true);
+      expect(Fragment.isSupportedType('application/json')).toBe(true);
     });
 
     test('other types are not supported', () => {
@@ -128,6 +123,7 @@ describe('Fragment class', () => {
       expect(Fragment.isSupportedType('application/msword')).toBe(false);
       expect(Fragment.isSupportedType('audio/webm')).toBe(false);
       expect(Fragment.isSupportedType('video/ogg')).toBe(false);
+      expect(Fragment.isSupportedType('')).toBe(false);
     });
   });
 
@@ -148,25 +144,56 @@ describe('Fragment class', () => {
       expect(fragment.mimeType).toEqual('text/plain');
     });
 
-    test('isText return expected results', () => {
-      // Text fragment
-      const fragment = new Fragment({
+    test('isText returns expected results', () => {
+      const textFragment = new Fragment({
         ownerId: '1234',
         type: 'text/plain; charset=utf-8',
         size: 0,
       });
-      expect(fragment.isText).toBe(true);
+      expect(textFragment.isText).toBe(true);
+
+      const jsonFragment = new Fragment({
+        ownerId: '1234',
+        type: 'application/json',
+        size: 0,
+      });
+      expect(jsonFragment.isText).toBe(false);
     });
   });
 
-  describe('formats', () => {
-    test('formats returns the expected result for plain text', () => {
-      const fragment = new Fragment({
+  describe('formats and convertData()', () => {
+    test('formats returns the expected result for plain text and markdown', () => {
+      const textFragment = new Fragment({
         ownerId: '1234',
         type: 'text/plain; charset=utf-8',
         size: 0,
       });
-      expect(fragment.formats).toEqual(['text/plain']);
+      expect(textFragment.formats).toEqual(['text/plain']);
+
+      const mdFragment = new Fragment({
+        ownerId: '1234',
+        type: 'text/markdown',
+        size: 0,
+      });
+      expect(mdFragment.formats).toEqual(['text/markdown', 'text/html']);
+    });
+
+    test('convertData converts markdown to html and rejects invalid conversions', async () => {
+      const mdFragment = new Fragment({
+        ownerId: '1234',
+        type: 'text/markdown',
+        size: 0,
+      });
+      const raw = Buffer.from('# Heading');
+      const same = await mdFragment.convertData(raw, 'text/markdown');
+      expect(same.contentType).toBe('text/markdown');
+      expect(same.data.toString()).toBe('# Heading');
+
+      const converted = await mdFragment.convertData(raw, 'text/html');
+      expect(converted.contentType).toBe('text/html; charset=utf-8');
+      expect(converted.data.toString()).toContain('<h1>Heading</h1>');
+
+      await expect(mdFragment.convertData(raw, 'application/json')).rejects.toThrow();
     });
   });
 
@@ -229,9 +256,9 @@ describe('Fragment class', () => {
       expect(await Fragment.byUser(ownerId, true)).toEqual([fragment]);
     });
 
-    test('setData() throws if not give a Buffer', () => {
+    test('setData() throws if not given a Buffer', async () => {
       const fragment = new Fragment({ ownerId: '123', type: 'text/plain', size: 0 });
-      expect(() => fragment.setData()).rejects.toThrow();
+      await expect(fragment.setData()).rejects.toThrow();
     });
 
     test('setData() updates the fragment size', async () => {
@@ -251,7 +278,7 @@ describe('Fragment class', () => {
       await fragment.setData(Buffer.from('a'));
 
       await Fragment.delete('1234', fragment.id);
-      expect(() => Fragment.byId('1234', fragment.id)).rejects.toThrow();
+      await expect(Fragment.byId('1234', fragment.id)).rejects.toThrow();
     });
   });
 });

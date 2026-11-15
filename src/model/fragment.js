@@ -1,5 +1,6 @@
 const { randomUUID } = require('crypto');
 const contentType = require('content-type');
+const MarkdownIt = require('markdown-it');
 const {
   readFragment,
   writeFragment,
@@ -9,7 +10,7 @@ const {
   deleteFragment,
 } = require('./data');
 
-const validTypes = ['text/plain'];
+const md = new MarkdownIt();
 
 class Fragment {
   constructor({ id, ownerId, created, updated, type, size = 0 }) {
@@ -34,7 +35,7 @@ class Fragment {
   static isSupportedType(value) {
     try {
       const { type } = contentType.parse(value);
-      return validTypes.includes(type);
+      return type.startsWith('text/') || type === 'application/json';
     } catch {
       return false;
     }
@@ -50,7 +51,21 @@ class Fragment {
   }
 
   get formats() {
+    if (this.mimeType === 'text/markdown') {
+      return ['text/markdown', 'text/html'];
+    }
     return [this.mimeType];
+  }
+
+  async convertData(data, targetType) {
+    if (targetType === this.mimeType) {
+      return { data, contentType: this.type };
+    }
+    if (this.mimeType === 'text/markdown' && targetType === 'text/html') {
+      const html = md.render(data.toString());
+      return { data: Buffer.from(html), contentType: 'text/html; charset=utf-8' };
+    }
+    throw new Error(`Cannot convert ${this.mimeType} to ${targetType}`);
   }
 
   async save() {
