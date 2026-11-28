@@ -31,4 +31,6 @@ router.get('/fragments/:id/metadata', async (req, res) => {
 });
 router.get('/fragments/:id', require('./get-by-id'));
 
+router.delete('/fragments/:id', require('./delete'));
+
 module.exports = router;
