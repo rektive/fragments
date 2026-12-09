@@ -21,7 +21,7 @@ const rawBody = () =>
 
 router.post('/fragments', rawBody(), require('./post'));
 router.get('/fragments', require('./get'));
-router.get('/fragments/:id/metadata', async (req, res) => {
+router.get(['/fragments/:id/info', '/fragments/:id/metadata'], async (req, res) => {
   try {
     const fragment = await Fragment.byId(req.user, req.params.id);
     res.status(200).json(createSuccessResponse({ fragment }));
