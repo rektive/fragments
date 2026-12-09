@@ -59,7 +59,7 @@ async function writeFragmentData(ownerId, id, data) {
   } catch (err) {
     const { Bucket, Key } = params;
     logger.error({ err, Bucket, Key }, 'Error uploading fragment data to S3');
-    throw new Error('unable to upload fragment data');
+    throw new Error('unable to upload fragment data', { cause: err });
   }
 }
 
@@ -77,7 +77,7 @@ async function readFragmentData(ownerId, id) {
   } catch (err) {
     const { Bucket, Key } = params;
     logger.error({ err, Bucket, Key }, 'Error streaming fragment data from S3');
-    throw new Error('unable to read fragment data');
+    throw new Error('unable to read fragment data', { cause: err });
   }
 }
 
@@ -123,7 +123,7 @@ async function deleteFragment(ownerId, id) {
     ]);
   } catch (err) {
     logger.error({ err, ddbParams, s3Params }, 'Error deleting fragment from DynamoDB and S3');
-    throw new Error('unable to delete fragment');
+    throw new Error('unable to delete fragment', { cause: err });
   }
 }
 
