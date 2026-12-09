@@ -1,7 +1,7 @@
 POST http://localhost:8080/v1/fragments
+Content-Type: text/markdown
 [BasicAuth]
 test-user1@fragments-testing.com:test-password1
-Content-Type: text/markdown
 ```
 # Assignment 3
 Hello ECS
@@ -20,9 +20,9 @@ Content-Type: text/html; charset=utf-8
 body contains "<h1>Assignment 3</h1>"
 
 PUT {{md_url}}
+Content-Type: text/markdown
 [BasicAuth]
 test-user1@fragments-testing.com:test-password1
-Content-Type: text/markdown
 ```
 # Updated Assignment 3
 ```
@@ -31,18 +31,18 @@ HTTP/1.1 200
 jsonpath "$.fragment.id" == "{{md_id}}"
 
 PUT {{md_url}}
+Content-Type: application/json
 [BasicAuth]
 test-user1@fragments-testing.com:test-password1
-Content-Type: application/json
 ```
 {"invalid": true}
 ```
 HTTP/1.1 400
 
 POST http://localhost:8080/v1/fragments
+Content-Type: text/csv
 [BasicAuth]
 test-user1@fragments-testing.com:test-password1
-Content-Type: text/csv
 ```
 name,role
 Nikita,Developer
@@ -52,9 +52,9 @@ HTTP/1.1 201
 csv_url: header "Location"
 
 GET {{csv_url}}
+Accept: application/json
 [BasicAuth]
 test-user1@fragments-testing.com:test-password1
-Accept: application/json
 HTTP/1.1 200
 Content-Type: application/json; charset=utf-8
 [Asserts]
