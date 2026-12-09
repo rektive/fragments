@@ -90,5 +90,5 @@ jobs:
         with:
           task-definition: ${{ steps.update-task-def.outputs.task-definition }}
           cluster: fragments-cluster
-          service: fragments-service
+          service: wise-service-a0f2c0-service-svb8h7li
           wait-for-service-stability: true
