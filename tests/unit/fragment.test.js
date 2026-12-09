@@ -175,7 +175,7 @@ describe('Fragment class', () => {
         type: 'text/markdown',
         size: 0,
       });
-      expect(mdFragment.formats).toEqual(['text/markdown', 'text/html']);
+      expect(mdFragment.formats).toEqual(['text/markdown', 'text/html', 'text/plain']);
     });
 
     test('convertData converts markdown to html and rejects invalid conversions', async () => {

@@ -57,7 +57,7 @@ describe('POST /v1/fragments', () => {
     const res = await request(app)
       .post('/v1/fragments')
       .auth(user, pass)
-      .set('Content-Type', 'image/png')
+      .set('Content-Type', 'application/octet-stream')
       .send(Buffer.from([1, 2, 3, 4]));
 
     expect(res.statusCode).toBe(415);

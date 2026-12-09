@@ -24,8 +24,6 @@ COPY package*.json ./
 COPY ./src ./src
 COPY ./tests/.htpasswd ./tests/.htpasswd
 
-USER 1000:1000
-
 EXPOSE 8080
 
 CMD ["node", "src/index.js"]

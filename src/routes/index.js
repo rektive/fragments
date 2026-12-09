@@ -1,4 +1,5 @@
 const express = require('express');
+const { hostname } = require('os');
 const { version, author } = require('../../package.json');
 const { authenticate } = require('../auth');
 const { createSuccessResponse } = require('../response');
@@ -16,6 +17,7 @@ router.get('/', (req, res) => {
       githubUrl: 'https://github.com/rektive/fragments',
       version,
       timestamp: new Date().toISOString(),
+      hostname: hostname(),
     })
   );
 });

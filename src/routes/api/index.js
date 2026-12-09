@@ -20,6 +20,7 @@ const rawBody = () =>
   });
 
 router.post('/fragments', rawBody(), require('./post'));
+router.put('/fragments/:id', rawBody(), require('./put'));
 router.get('/fragments', require('./get'));
 router.get(['/fragments/:id/info', '/fragments/:id/metadata'], async (req, res) => {
   try {
@@ -30,7 +31,6 @@ router.get(['/fragments/:id/info', '/fragments/:id/metadata'], async (req, res) 
   }
 });
 router.get('/fragments/:id', require('./get-by-id'));
-
 router.delete('/fragments/:id', require('./delete'));
 
 module.exports = router;

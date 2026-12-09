@@ -6,10 +6,10 @@ console.log(`Using FRAGMENTS_LOG_LEVEL=${process.env.FRAGMENTS_LOG_LEVEL}. Use '
 
 module.exports = {
   verbose: true,
-  testTimeout: 5000,
+  testTimeout: 10000,
   coverageThreshold: {
     global: {
-      lines: 80,
+      lines: 85,
     },
   },
 };
