@@ -55,7 +55,7 @@ jobs:
 
   integration-tests:
     name: Integration Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out code
         uses: actions/checkout@v6
@@ -65,14 +65,6 @@ jobs:
         with:
           node-version: 'lts/*'
           cache: 'npm'
-
-      - name: Install Hurl dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libxml2
-          if [ ! -e /usr/lib/x86_64-linux-gnu/libxml2.so.2 ] && [ -e /usr/lib/x86_64-linux-gnu/libxml2.so.16 ]; then
-            sudo ln -s /usr/lib/x86_64-linux-gnu/libxml2.so.16 /usr/lib/x86_64-linux-gnu/libxml2.so.2
-          fi
 
       - name: Install node dependencies
         run: npm install
